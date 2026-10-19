@@ -1,13 +1,10 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
-import VerifyEmail from "./pages/VerifyEmail";
-import ForgotPassword from "./pages/ForgotPassword";
-import VerifyResetOTP from "./pages/VerifyResetOTP";
-import ResetPassword from "./pages/ResetPassword";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -24,57 +21,19 @@ import Tasks from "./pages/Tasks";
 import Messages from "./pages/Messages";
 import Profile from "./pages/Profile";
 
-
 const App = () => {
-
     return (
         <BrowserRouter>
-
             <Routes>
+                {/* PUBLIC ROUTES */}
 
-                {/* =========================
-                    PUBLIC ROUTES
-                ========================== */}
+                <Route path="/" element={<Home />} />
 
-                <Route
-                    path="/"
-                    element={<Home />}
-                />
+                <Route path="/login" element={<Login />} />
 
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
+                <Route path="/register" element={<Register />} />
 
-                <Route
-                    path="/register"
-                    element={<Register />}
-                />
-
-                <Route
-                    path="/verify-email"
-                    element={<VerifyEmail />}
-                />
-
-                <Route
-                    path="/forgot-password"
-                    element={<ForgotPassword />}
-                />
-
-                <Route
-                    path="/verify-reset-otp"
-                    element={<VerifyResetOTP />}
-                />
-
-                <Route
-                    path="/reset-password"
-                    element={<ResetPassword />}
-                />
-
-
-                {/* =========================
-                    PROTECTED APPLICATION
-                ========================== */}
+                {/* PROTECTED APPLICATION */}
 
                 <Route
                     element={
@@ -83,14 +42,10 @@ const App = () => {
                         </ProtectedRoute>
                     }
                 >
-
-                    {/* Dashboard */}
-
                     <Route
                         path="/dashboard"
                         element={<Dashboard />}
                     />
-
 
                     {/* Projects */}
 
@@ -119,7 +74,6 @@ const App = () => {
                         element={<JoinRequests />}
                     />
 
-
                     {/* My Projects */}
 
                     <Route
@@ -127,26 +81,40 @@ const App = () => {
                         element={<MyProjects />}
                     />
 
-
-                    {/* My Teams */}
+                    {/* Teams */}
 
                     <Route
                         path="/teams"
                         element={<MyTeams />}
                     />
 
-                    <Route path="/projects/:projectId/tasks" element={<ProjectTasks />}/>
+                    {/* Tasks */}
 
-                    <Route path="/tasks" element={<Tasks />}/>
+                    <Route
+                        path="/projects/:projectId/tasks"
+                        element={<ProjectTasks />}
+                    />
 
-                    <Route path="/messages" element={<Messages />} />
+                    <Route
+                        path="/tasks"
+                        element={<Tasks />}
+                    />
 
-                    <Route path="/profile" element={<Profile />} />
+                    {/* Messages */}
 
+                    <Route
+                        path="/messages"
+                        element={<Messages />}
+                    />
+
+                    {/* Profile */}
+
+                    <Route
+                        path="/profile"
+                        element={<Profile />}
+                    />
                 </Route>
-
             </Routes>
-
         </BrowserRouter>
     );
 };

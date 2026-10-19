@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
@@ -28,19 +29,13 @@ const Register = () => {
         setLoading(true);
 
         try {
-            await api.post(
-                "/auth/register",
-                formData
-            );
+            await api.post("/auth/register", formData);
 
-            // Registration successful.
-            // Backend has sent OTP to email.
-            navigate("/verify-email", {
+            navigate("/login", {
                 state: {
-                    email: formData.email
+                    message: "Account created successfully. Please sign in."
                 }
             });
-
         } catch (error) {
             setError(
                 error.response?.data?.message ||
@@ -53,14 +48,11 @@ const Register = () => {
 
     return (
         <div className="min-h-screen bg-[#0B1120] text-slate-100">
-
             <main className="flex min-h-[calc(100vh-64px)] items-center justify-center px-6">
-
                 <div className="w-full max-w-md">
 
                     {/* Heading */}
                     <div className="mb-8 text-center">
-
                         <h1 className="text-3xl font-semibold text-white">
                             Create your account
                         </h1>
@@ -68,29 +60,23 @@ const Register = () => {
                         <p className="mt-2 text-sm text-slate-400">
                             Start building with DevForge
                         </p>
-
                     </div>
-
 
                     {/* Register Card */}
                     <div className="rounded-xl border border-slate-800 bg-[#111827] p-8">
 
-                        {/* Error */}
                         {error && (
                             <div className="mb-5 rounded-md border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
                                 {error}
                             </div>
                         )}
 
-
                         <form
                             onSubmit={handleSubmit}
                             className="space-y-5"
                         >
-
                             {/* Name */}
                             <div>
-
                                 <label
                                     htmlFor="name"
                                     className="mb-2 block text-sm font-medium text-slate-300"
@@ -106,15 +92,13 @@ const Register = () => {
                                     onChange={handleChange}
                                     placeholder="Your name"
                                     required
+                                    autoComplete="name"
                                     className="w-full rounded-md border border-slate-700 bg-[#0B1120] px-4 py-3 text-sm text-white outline-none transition focus:border-orange-500"
                                 />
-
                             </div>
-
 
                             {/* Email */}
                             <div>
-
                                 <label
                                     htmlFor="email"
                                     className="mb-2 block text-sm font-medium text-slate-300"
@@ -130,15 +114,13 @@ const Register = () => {
                                     onChange={handleChange}
                                     placeholder="you@example.com"
                                     required
+                                    autoComplete="email"
                                     className="w-full rounded-md border border-slate-700 bg-[#0B1120] px-4 py-3 text-sm text-white outline-none transition focus:border-orange-500"
                                 />
-
                             </div>
-
 
                             {/* Password */}
                             <div>
-
                                 <label
                                     htmlFor="password"
                                     className="mb-2 block text-sm font-medium text-slate-300"
@@ -154,11 +136,10 @@ const Register = () => {
                                     onChange={handleChange}
                                     placeholder="Create a password"
                                     required
+                                    autoComplete="new-password"
                                     className="w-full rounded-md border border-slate-700 bg-[#0B1120] px-4 py-3 text-sm text-white outline-none transition focus:border-orange-500"
                                 />
-
                             </div>
-
 
                             {/* Register Button */}
                             <button
@@ -170,15 +151,11 @@ const Register = () => {
                                     ? "Creating account..."
                                     : "Create account"}
                             </button>
-
                         </form>
-
 
                         {/* Login Link */}
                         <div className="mt-6 border-t border-slate-800 pt-6 text-center">
-
                             <p className="text-sm text-slate-400">
-
                                 Already have an account?{" "}
 
                                 <Link
@@ -187,17 +164,11 @@ const Register = () => {
                                 >
                                     Sign in
                                 </Link>
-
                             </p>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </main>
-
         </div>
     );
 };
